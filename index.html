@@ -186,19 +186,18 @@
         <div>
           <div class="section-head left">
             <h2>Оставить заявку</h2>
-            <p>Хотите подборку игр, консультацию или добавить информацию в каталог? Заполните форму, чтобы продемонстрировать отправку заявки.</p>
+            <p>Хотите подборку игр, консультацию или добавить информацию в каталог? Заполните форму и расскажите, какие игры вас интересуют.</p>
           </div>
           <ul class="contact-points">
             <li><strong>Что можно запросить:</strong> подборку игр Valve, описание для проекта, обратную связь.</li>
-            <li><strong>Учебная демонстрация:</strong> отправляйте только вымышленные данные. Реальные персональные данные не вводите.</li>
           </ul>
         </div>
-        <form id="request-form" class="request-form" data-mode="demo" novalidate>
+        <form id="request-form" class="request-form" novalidate>
           <label for="name">Имя</label>
-          <input id="name" name="name" type="text" autocomplete="name" required maxlength="80" placeholder="Тестовый пользователь">
+          <input id="name" name="name" type="text" autocomplete="off" required maxlength="80" placeholder="Ваше имя">
 
           <label for="email">Email</label>
-          <input id="email" name="email" type="email" autocomplete="email" required maxlength="160" placeholder="test@example.com">
+          <input id="email" name="email" type="email" autocomplete="off" required maxlength="160" placeholder="test@example.com">
 
           <label for="interest">Интересующая игра или тема</label>
           <input id="interest" name="interest" type="text" maxlength="120" placeholder="Например, Portal 2 или кооперативные игры">
@@ -207,10 +206,9 @@
           <textarea id="message" name="message" rows="4" required maxlength="1000" placeholder="Например, нужна подборка кооперативных игр"></textarea>
 
           <div hidden><label for="website">Оставьте поле пустым</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-          <label class="form-check"><input type="checkbox" name="confirmation" required> <span>Подтверждаю, что использую только вымышленные данные.</span></label>
           <button class="btn btn-primary" type="submit" id="submit-btn">Отправить заявку</button>
           <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
-          <p class="form-hint">Тестовые заявки отправляются в Google Таблицу. Используйте адрес вида test@example.com. <a href="demo.html">Подробнее об учебной версии</a>.</p>
+          <p class="form-hint">Учебный проект: используйте вымышленные данные и адрес test@example.com. Заявки передаются в Google Таблицу.</p>
         </form>
       </div>
     </section>
@@ -241,7 +239,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p><strong>GameSearch</strong> — независимый учебный каталог, не связанный с Valve. <a href="demo.html">Об учебной версии</a>.</p>
+      <p><strong>GameSearch</strong> — независимый учебный каталог, не связанный с Valve.</p>
       <nav aria-label="Навигация в подвале">
         <a href="#hero">Главная</a>
         <a href="#games">Игры</a>

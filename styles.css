@@ -185,7 +185,6 @@ img { max-width: 100%; display: block; }
 }
 .request-form button { margin-top: 0.6rem; }
 .form-status { min-height: 1.5em; margin: 0.25rem 0 0; color: var(--muted); }
-.form-status.success { color: var(--success); }
 .form-status.error { color: var(--error); }
 .form-hint { margin: 0; font-size: 0.9rem; color: var(--muted); }
 
@@ -244,8 +243,6 @@ img { max-width: 100%; display: block; }
 .art-dota { background: radial-gradient(ellipse at center,#6c333c,#291923 80%); color: #ff9a91; }
 .art-tf { background: radial-gradient(ellipse at center,#805638,#30271f 80%); color: #ffcb92; }
 .art-l4d { background: radial-gradient(ellipse at center,#405b3d,#172821 80%); color: #c9e6aa; }
-.request-form .form-check { display: flex; align-items: flex-start; gap: .65rem; font-size: .9rem; font-weight: 400; margin: .8rem 0 .2rem; }
-.request-form .form-check input { width: 1.1rem; height: 1.1rem; flex: none; margin: .25rem 0 0; accent-color: var(--primary); }
 .btn:disabled { opacity: .65; cursor: wait; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }

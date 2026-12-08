@@ -53,8 +53,6 @@
   }
 
   // ===== Форма заявки -> Google Таблица (Apps Script Web App) =====
-  // 1) Создайте Google Таблицу и Apps Script (см. README.md).
-  // 2) Разверните скрипт как веб-приложение и вставьте URL ниже.
   const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz-N5qfaCW68gtx4FPuYPPDZlv8l1i_A155AGfXutitWvQHO8CskRXq2L_B7tZBgPWZFg/exec';
 
   const form = document.getElementById('request-form');
@@ -76,12 +74,7 @@
       const email = value('email');
       const interest = value('interest');
       const message = value('message');
-      const demo = form.dataset.mode !== 'live';
       if (value('website')) return;
-      if (!form.elements.namedItem('confirmation').checked) {
-        setStatus(demo ? 'Подтвердите использование вымышленных данных.' : 'Необходимо согласие на обработку данных.', 'error');
-        return;
-      }
       if (name.length > 80 || email.length > 160 || interest.length > 120 || message.length > 1000) {
         setStatus('Слишком длинное значение в одном из полей.', 'error');
         return;
@@ -96,13 +89,13 @@
         return;
       }
 
-      if (demo && !/@example\.(com|org|net)$/i.test(email)) {
+      if (!/@example\.(com|org|net)$/i.test(email)) {
         setStatus('Для учебной демонстрации используйте адрес test@example.com.', 'error');
         return;
       }
 
-      if (demo && (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.indexOf('PASTE_YOUR') === 0)) {
-        setStatus('Форма пока не подключена: добавьте URL Google Apps Script в script.js (см. README.md).', 'error');
+      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.indexOf('PASTE_YOUR') === 0) {
+        setStatus('Форма временно недоступна.', 'error');
         return;
       }
 
@@ -116,27 +109,19 @@
         interest: interest,
         message: message,
         submittedAt: new Date().toISOString(),
-        page: window.location.origin + window.location.pathname,
-        confirmation: true,
-        consentVersion: demo ? 'demo' : 'v1',
-        website: ''
+        page: window.location.origin + window.location.pathname
       };
 
       try {
-        // mode: 'no-cors' позволяет отправить данные в Apps Script с простого статического сайта.
-        // Ответ Google непрозрачен: запись проверяется в таблице; российский обработчик возвращает JSON.
-        const response = await fetch(demo ? GOOGLE_SCRIPT_URL : './submit.php', {
+        // Ответ no-cors непрозрачен: запись проверяется в таблице.
+        await fetch(GOOGLE_SCRIPT_URL, {
           method: 'POST',
-          mode: demo ? 'no-cors' : 'same-origin',
-          headers: { 'Content-Type': demo ? 'text/plain;charset=utf-8' : 'application/json' },
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
-        if (!demo) {
-          const result = await response.json();
-          if (!response.ok || result.ok !== true) throw new Error('Save failed');
-        }
         form.reset();
-        setStatus(demo ? 'Тестовая заявка отправлена. Сохранение проверьте в таблице.' : 'Заявка принята и сохранена.', 'success');
+        setStatus('Заявка отправлена.', '');
       } catch (err) {
         setStatus('Не удалось отправить заявку. Проверьте подключение и попробуйте ещё раз.', 'error');
       } finally {
