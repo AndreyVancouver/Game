@@ -31,7 +31,7 @@
       let shown = 0;
       cards.forEach(function (card) {
         const title = card.querySelector('h3').textContent;
-        const genres = card.querySelector('.game-meta').textContent;
+        const genres = Array.from(card.querySelectorAll('.tag')).map(tag => tag.textContent).join(' ');
         const matches = (title + ' ' + genres).toLocaleLowerCase('ru').includes(query);
         card.hidden = !matches;
         if (matches) shown++;
@@ -82,10 +82,6 @@
         setStatus(demo ? 'Подтвердите использование вымышленных данных.' : 'Необходимо согласие на обработку данных.', 'error');
         return;
       }
-      if (demo && !/@example\.(com|org|net)$/i.test(email)) {
-        setStatus('Для учебной демонстрации используйте адрес test@example.com.', 'error');
-        return;
-      }
       if (name.length > 80 || email.length > 160 || interest.length > 120 || message.length > 1000) {
         setStatus('Слишком длинное значение в одном из полей.', 'error');
         return;
@@ -100,7 +96,12 @@
         return;
       }
 
-      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.indexOf('PASTE_YOUR') === 0) {
+      if (demo && !/@example\.(com|org|net)$/i.test(email)) {
+        setStatus('Для учебной демонстрации используйте адрес test@example.com.', 'error');
+        return;
+      }
+
+      if (demo && (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.indexOf('PASTE_YOUR') === 0)) {
         setStatus('Форма пока не подключена: добавьте URL Google Apps Script в script.js (см. README.md).', 'error');
         return;
       }
@@ -123,7 +124,7 @@
 
       try {
         // mode: 'no-cors' позволяет отправить данные в Apps Script с простого статического сайта.
-        // Ответ будет непрозрачным, поэтому считаем отправку успешной при отсутствии сетевой ошибки.
+        // Ответ Google непрозрачен: запись проверяется в таблице; российский обработчик возвращает JSON.
         const response = await fetch(demo ? GOOGLE_SCRIPT_URL : './submit.php', {
           method: 'POST',
           mode: demo ? 'no-cors' : 'same-origin',
